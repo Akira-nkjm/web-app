@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-import { Slider as SharedSlider } from "@/shared/ui/Slider";
+import { Slider as SharedSlider } from "@/shared/ui/slider";
 import { TOKENS } from "@/features/playground/lib/tokens";
 
 interface Props {

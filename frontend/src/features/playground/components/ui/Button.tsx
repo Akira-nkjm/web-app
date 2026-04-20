@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
-import { Button as SharedButton } from "@/shared/ui/Button";
+import { Button as SharedButton } from "@/shared/ui/button";
 import { cn } from "@/lib/utils";
 import { TOKENS } from "@/features/playground/lib/tokens";
 

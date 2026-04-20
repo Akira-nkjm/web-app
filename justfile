@@ -21,6 +21,7 @@ logs-be:
 
 restart:
     just down
+    just build
     just up
 
 ps:

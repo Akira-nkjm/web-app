@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
-import { Badge as SharedBadge } from "@/shared/ui/Badge";
+import { Badge as SharedBadge } from "@/shared/ui/badge";
 import { TOKENS } from "@/features/playground/lib/tokens";
 
 interface Props {

@@ -8,7 +8,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/shared/ui/Card";
+} from "@/shared/ui/card";
 import { TOKENS } from "@/features/playground/lib/tokens";
 
 interface Props {
