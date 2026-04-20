@@ -1,6 +1,6 @@
 import type { useTraining } from "@/features/playground/hooks/useTraining";
 import { TOKENS } from "@/features/playground/lib/tokens";
-import { Button } from "@/features/playground/components/ui/Button";
+import { Button } from "@/shared/components/Button";
 
 interface Props {
   trainer: ReturnType<typeof useTraining>;

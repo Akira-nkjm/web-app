@@ -9,9 +9,9 @@ import {
   Section,
   SectionDivider,
 } from "@/features/playground/components/ControlPanel/Section";
-import { Button } from "@/features/playground/components/ui/Button";
-import { Segmented } from "@/features/playground/components/ui/Segmented";
-import { Slider } from "@/features/playground/components/ui/Slider";
+import { Button } from "@/shared/components/Button";
+import { Segmented } from "@/shared/components/Segmented";
+import { Slider } from "@/shared/components/Slider";
 import {
   TOKENS,
   countParams,

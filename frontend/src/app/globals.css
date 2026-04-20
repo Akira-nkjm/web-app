@@ -40,6 +40,43 @@ a {
     --font-sans: var(--font-sans);
   }
   :root {
+    /* ── Product design tokens ── */
+    --pg-bg-base: #F1F0E4;
+    --pg-bg-panel: #F7F5EA;
+    --pg-bg-elevated: #FFFFFF;
+    --pg-bg-sunken: #E6E4D2;
+    --pg-bg-hover: #EBE9D9;
+    --pg-bg-line: rgba(60, 60, 30, 0.08);
+    --pg-bg-line-strong: rgba(60, 60, 30, 0.16);
+    --pg-bg-plot: #F7F5EA;
+
+    --pg-ink-black: #181818;
+    --pg-ink-body: #2C2A28;
+    --pg-ink-dim: #6B655E;
+    --pg-ink-faint: #8E867C;
+    --pg-ink-muted: #B8B0A3;
+    --pg-ink-white: #FFFFFF;
+
+    --pg-accent-clay: #6B7A3A;
+    --pg-accent-clay-deep: #4F5A26;
+    --pg-accent-ochre: #9BA55E;
+    --pg-accent-sage: #7A8B5A;
+    --pg-accent-rust: #8A6A2A;
+    --pg-accent-plum: #4E5A36;
+    --pg-accent-cream: #E3E2CB;
+
+    --pg-sem-pos-weight: #6B7A3A;
+    --pg-sem-neg-weight: #8A6A2A;
+    --pg-sem-pos-act: #9BA55E;
+    --pg-sem-neg-act: #4E5A36;
+    --pg-sem-loss: #6B7A3A;
+    --pg-sem-acc: #7A8B5A;
+    --pg-sem-emphasis: #6B7A3A;
+
+    --pg-shadow-sm: 0 1px 2px rgba(60, 60, 30, 0.04), 0 1px 3px rgba(60, 60, 30, 0.06);
+    --pg-shadow-md: 0 2px 4px rgba(60, 60, 30, 0.05), 0 8px 24px rgba(60, 60, 30, 0.06);
+
+    /* ── shadcn base tokens ── */
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);

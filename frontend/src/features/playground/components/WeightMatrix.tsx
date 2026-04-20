@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { TOKENS, hexToRgb } from "@/features/playground/lib/tokens";
+import { HEX, TOKENS, hexToRgb } from "@/features/playground/lib/tokens";
 
 interface WeightMatrixProps {
   W: number[][];
@@ -31,9 +31,9 @@ export const WeightMatrix = ({
   }
   maxWeight = maxWeight || 1;
 
-  const pos = hexToRgb(TOKENS.sem.posWeight);
-  const neg = hexToRgb(TOKENS.sem.negWeight);
-  const bg = hexToRgb(TOKENS.bg.plot);
+  const pos = hexToRgb(HEX.sem.posWeight);
+  const neg = hexToRgb(HEX.sem.negWeight);
+  const bg = hexToRgb(HEX.bg.plot);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>

@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
-import { TOKENS } from "@/features/playground/lib/tokens";
+import { cn } from "@/lib/utils";
 
 type SegmentOption<T extends string | number> = T | { value: T; label: string };
 
@@ -38,11 +38,8 @@ export const Segmented = <T extends string | number>({
         );
         if (next) onChange(next.value);
       }}
-      className="rounded-full p-[3px]"
-      style={{
-        background: TOKENS.bg.sunken,
-        ...style,
-      }}
+      className="rounded-full p-[3px] bg-pg-bg-sunken"
+      style={style}
     >
       {normalizedOptions.map((option) => {
         const isActive = String(option.value) === String(value);
@@ -50,17 +47,12 @@ export const Segmented = <T extends string | number>({
           <ToggleGroupItem
             key={String(option.value)}
             value={String(option.value)}
-            className="rounded-full border-0 px-3 py-1 text-[12px] font-medium"
-            style={{
-              fontFamily: TOKENS.font.sans,
-              lineHeight: 1.1,
-              color: isActive ? TOKENS.ink.body : TOKENS.ink.dim,
-              fontWeight: isActive ? 600 : 500,
-              backgroundColor: isActive ? TOKENS.bg.elevated : "transparent",
-              boxShadow: isActive
-                ? "0 1px 2px rgba(60,40,30,0.08)"
-                : "none",
-            }}
+            className={cn(
+              "rounded-full border-0 px-3 py-1 text-[12px] font-sans leading-[1.1]",
+              isActive
+                ? "bg-pg-bg-elevated text-pg-ink-body font-semibold shadow-[0_1px_2px_rgba(60,40,30,0.08)]"
+                : "bg-transparent text-pg-ink-dim font-medium",
+            )}
           >
             {option.label}
           </ToggleGroupItem>

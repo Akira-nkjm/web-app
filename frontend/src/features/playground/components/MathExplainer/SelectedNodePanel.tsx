@@ -1,7 +1,7 @@
 import type { NeuralNet } from "@/features/playground/lib/nn";
 import { TOKENS } from "@/features/playground/lib/tokens";
 import type { SelectedNode } from "@/features/playground/components/NetworkVisualizer";
-import { Badge } from "@/features/playground/components/ui/Badge";
+import { Badge } from "@/shared/components/Badge";
 import type { SelectedDetails } from "@/features/playground/components/MathExplainer/types";
 
 interface Props {

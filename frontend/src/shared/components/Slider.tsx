@@ -3,7 +3,6 @@
 import type { CSSProperties } from "react";
 
 import { Slider as SharedSlider } from "@/shared/ui/slider";
-import { TOKENS } from "@/features/playground/lib/tokens";
 
 interface Props {
   label: string;
@@ -28,57 +27,25 @@ export const Slider = ({
   color,
   width,
 }: Props) => {
-  const tint = color ?? TOKENS.accent.clay;
   const pct = ((value - min) / (max - min)) * 100;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 6, width }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "baseline",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: TOKENS.font.sans,
-            fontSize: 12,
-            color: TOKENS.ink.dim,
-            fontWeight: 500,
-          }}
-        >
+    <div className="flex flex-col gap-1.5" style={{ width }}>
+      <div className="flex items-baseline justify-between">
+        <span className="font-sans text-[12px] text-pg-ink-dim font-medium">
           {label}
         </span>
-        <span
-          style={{
-            fontFamily: TOKENS.font.mono,
-            fontSize: 11,
-            color: TOKENS.ink.body,
-          }}
-        >
+        <span className="font-mono text-[11px] text-pg-ink-body">
           {format(value)}
         </span>
       </div>
-      <div
-        style={{
-          position: "relative",
-          height: 20,
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
+      <div className="relative flex h-5 items-center">
         <div
           aria-hidden
+          className="pointer-events-none absolute left-0 top-2 h-[3px] rounded-full"
           style={{
-            position: "absolute",
-            left: 0,
-            top: 8,
-            height: 3,
             width: `${pct}%`,
-            background: tint,
-            borderRadius: TOKENS.radius.pill,
-            pointerEvents: "none",
+            background: color ?? "var(--pg-accent-clay)",
           }}
         />
         <SharedSlider
@@ -87,7 +54,7 @@ export const Slider = ({
           step={step}
           value={[value]}
           onValueChange={(next) => {
-            const [first] = next;
+            const first = Array.isArray(next) ? next[0] : next;
             if (typeof first === "number") {
               onChange(first);
             }

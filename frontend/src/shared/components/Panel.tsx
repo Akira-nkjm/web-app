@@ -9,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/ui/card";
-import { TOKENS } from "@/features/playground/lib/tokens";
 
 interface Props {
   title?: ReactNode;
@@ -30,15 +29,8 @@ export const Panel = ({
 }: Props) => {
   return (
     <Card
-      className="rounded-xl border p-0 backdrop-blur-none"
-      style={{
-        background: TOKENS.bg.panel,
-        border: `1px solid ${TOKENS.bg.line}`,
-        borderRadius: 12,
-        overflow: "hidden",
-        boxShadow: TOKENS.shadow.sm,
-        ...style,
-      }}
+      className="rounded-xl border border-pg-bg-line bg-pg-bg-panel p-0 shadow-pg-sm overflow-hidden backdrop-blur-none"
+      style={style}
     >
       {(title ?? subtitle) ? (
         <CardHeader
@@ -46,29 +38,12 @@ export const Panel = ({
           style={{ padding: `${padding - 4}px ${padding}px 0` }}
         >
           {title ? (
-            <CardDescription
-              style={{
-                fontFamily: TOKENS.font.sans,
-                fontSize: 11,
-                letterSpacing: 0.4,
-                color: TOKENS.ink.faint,
-                fontWeight: 500,
-                textTransform: "uppercase",
-              }}
-            >
+            <CardDescription className="font-sans text-[11px] tracking-[0.4px] text-pg-ink-faint font-medium uppercase">
               {title}
             </CardDescription>
           ) : null}
           {subtitle ? (
-            <CardTitle
-              style={{
-                fontFamily: TOKENS.font.display,
-                fontSize: 17,
-                color: TOKENS.ink.black,
-                marginTop: 2,
-                fontWeight: 500,
-              }}
-            >
+            <CardTitle className="font-serif text-[17px] text-pg-ink-black mt-0.5 font-medium">
               {subtitle}
             </CardTitle>
           ) : null}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { Dataset, NeuralNet } from "@/features/playground/lib/nn";
-import { TOKENS, hexToRgb } from "@/features/playground/lib/tokens";
+import { HEX, TOKENS, hexToRgb } from "@/features/playground/lib/tokens";
 
 interface Props {
   net: NeuralNet | null;
@@ -55,9 +55,9 @@ export const DecisionBoundary = ({
     }
 
     const image = smallContext.createImageData(resolution, resolution);
-    const pos = hexToRgb(TOKENS.sem.posWeight);
-    const neg = hexToRgb(TOKENS.sem.negWeight);
-    const bg = hexToRgb(TOKENS.bg.plot);
+    const pos = hexToRgb(HEX.sem.posWeight);
+    const neg = hexToRgb(HEX.sem.negWeight);
+    const bg = hexToRgb(HEX.bg.plot);
     const field: number[][] = new Array(resolution);
 
     for (let j = 0; j < resolution; j += 1) {
@@ -98,8 +98,8 @@ export const DecisionBoundary = ({
     if (showContours) {
       const levels = [
         { v: 0, color: "rgba(40,40,20,0.55)", strokeWidth: 1.6 },
-        { v: 0.5, color: `${TOKENS.sem.posWeight}80`, strokeWidth: 1 },
-        { v: -0.5, color: `${TOKENS.sem.negWeight}80`, strokeWidth: 1 },
+        { v: 0.5, color: `${HEX.sem.posWeight}80`, strokeWidth: 1 },
+        { v: -0.5, color: `${HEX.sem.negWeight}80`, strokeWidth: 1 },
       ];
       const cellWidth = width / (resolution - 1);
       const cellHeight = height / (resolution - 1);
@@ -159,9 +159,9 @@ export const DecisionBoundary = ({
         ctx.beginPath();
         ctx.arc(px, py, 3.6, 0, Math.PI * 2);
         ctx.fillStyle =
-          target >= 0 ? TOKENS.sem.posWeight : TOKENS.sem.negWeight;
+          target >= 0 ? HEX.sem.posWeight : HEX.sem.negWeight;
         ctx.fill();
-        ctx.strokeStyle = correct ? TOKENS.bg.panel : TOKENS.accent.clay;
+        ctx.strokeStyle = correct ? HEX.bg.panel : HEX.accent.clay;
         ctx.lineWidth = correct ? 1.4 : 2;
         ctx.stroke();
       }

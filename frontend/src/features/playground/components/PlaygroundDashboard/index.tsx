@@ -14,8 +14,8 @@ import {
   type SelectedNode,
 } from "@/features/playground/components/NetworkVisualizer";
 import { WeightMatrix } from "@/features/playground/components/WeightMatrix";
-import { Panel } from "@/features/playground/components/ui/Panel";
-import { Segmented } from "@/features/playground/components/ui/Segmented";
+import { Panel } from "@/shared/components/Panel";
+import { Segmented } from "@/shared/components/Segmented";
 import { useTraining } from "@/features/playground/hooks/useTraining";
 import { Datasets } from "@/features/playground/lib/nn";
 import {
@@ -198,13 +198,17 @@ export const PlaygroundDashboard = () => {
   return (
     <main
       style={{
-        minHeight: "100vh",
+        height: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
       }}
     >
       <div
         style={{
           width: "100%",
-          minHeight: isStacked ? "auto" : 920,
+          flex: 1,
+          minHeight: 0,
           background: TOKENS.bg.base,
           overflow: "hidden",
           display: "grid",
@@ -244,7 +248,7 @@ export const PlaygroundDashboard = () => {
             display: "flex",
             flexDirection: "column",
             gap: 14,
-            overflow: "hidden",
+            overflow: "auto",
           }}
         >
           <HeaderBar trainer={trainer} />

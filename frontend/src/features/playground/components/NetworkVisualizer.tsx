@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 
 import type { NeuralNet } from "@/features/playground/lib/nn";
-import { TOKENS, mixHex } from "@/features/playground/lib/tokens";
+import { HEX, TOKENS, mixHex } from "@/features/playground/lib/tokens";
 
 export type SelectedNode = { layer: number; idx: number } | null;
 
@@ -112,8 +112,8 @@ export const NetworkVisualizer = ({
       const t = Math.tanh(activation);
       const color =
         t >= 0
-          ? mixHex(TOKENS.sem.posAct, TOKENS.bg.panel, 1 - Math.abs(t) * 0.85)
-          : mixHex(TOKENS.sem.negAct, TOKENS.bg.panel, 1 - Math.abs(t) * 0.85);
+          ? mixHex(HEX.sem.posAct, HEX.bg.panel, 1 - Math.abs(t) * 0.85)
+          : mixHex(HEX.sem.negAct, HEX.bg.panel, 1 - Math.abs(t) * 0.85);
       const isSelected = selected?.layer === l && selected.idx === i;
       nodes.push({
         x,

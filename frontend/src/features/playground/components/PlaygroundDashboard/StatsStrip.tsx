@@ -1,7 +1,7 @@
 import type { useTraining } from "@/features/playground/hooks/useTraining";
 import { TOKENS } from "@/features/playground/lib/tokens";
-import { Badge } from "@/features/playground/components/ui/Badge";
-import { Stat } from "@/features/playground/components/ui/Stat";
+import { Badge } from "@/shared/components/Badge";
+import { Stat } from "@/shared/components/Stat";
 
 interface Props {
   trainer: ReturnType<typeof useTraining>;
