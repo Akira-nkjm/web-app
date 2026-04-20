@@ -32,6 +32,9 @@ fe-dev:
 fe-build:
     cd frontend && pnpm build
 
+fe-sync:
+    cd frontend && pnpm install
+
 fe-lint:
     cd frontend && pnpm lint
 
@@ -47,14 +50,17 @@ fe-test:
 be-dev:
     cd backend && uvicorn src.main:app --reload --port 8000
 
+be-sync:
+    cd backend && uv sync
+
 be-fmt:
-    cd backend && ruff format .
+    cd backend && uv run ruff format .
 
 be-lint:
-    cd backend && ruff check .
+    cd backend && uv run ruff check .
 
 be-typecheck:
-    cd backend && mypy src/
+    cd backend && uv run mypy src/
 
 fmt:
     just fe-fmt
@@ -66,3 +72,7 @@ lint:
 
 test:
     just fe-test
+
+sync:
+    just fe-sync
+    just be-sync
