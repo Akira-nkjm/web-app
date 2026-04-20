@@ -3,7 +3,14 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 
 from src.models.neural_network import NetworkStore
-from src.schemas.network import DatasetResponse, MetricsResponse, NetworkCreateRequest, NetworkCreateResponse, PredictRequest, TrainStepRequest
+from src.schemas.network import (
+    DatasetResponse,
+    MetricsResponse,
+    NetworkCreateRequest,
+    NetworkCreateResponse,
+    PredictRequest,
+    TrainStepRequest,
+)
 
 router = APIRouter(prefix="/api")
 store = NetworkStore()
@@ -23,7 +30,9 @@ def create_network(payload: NetworkCreateRequest) -> NetworkCreateResponse:
         description=network.dataset.description,
     )
     metrics = MetricsResponse.model_validate(network.metrics())
-    return NetworkCreateResponse(network_id=network.id, dataset=dataset, metrics=metrics, config=payload)
+    return NetworkCreateResponse(
+        network_id=network.id, dataset=dataset, metrics=metrics, config=payload
+    )
 
 
 @router.post("/network/train/step", response_model=MetricsResponse)

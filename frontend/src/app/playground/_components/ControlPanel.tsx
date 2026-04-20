@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { Datasets } from "@/app/playground/_lib/nn";
 import {
@@ -425,7 +425,13 @@ function DatasetThumb({
   active: boolean;
   onClick: () => void;
 }) {
-  const dataset = useMemo(() => Datasets[name](40, 0.1), [name]);
+  const [dataset, setDataset] = useState<ReturnType<
+    (typeof Datasets)[typeof name]
+  > | null>(null);
+
+  useEffect(() => {
+    setDataset(Datasets[name](40, 0.1));
+  }, [name]);
 
   return (
     <button
@@ -444,19 +450,20 @@ function DatasetThumb({
       }}
     >
       <svg width={54} height={54} viewBox="-1 -1 2 2">
-        {dataset.X.map((point, index) => (
-          <circle
-            key={index}
-            cx={point[0]}
-            cy={-point[1]}
-            r={0.06}
-            fill={
-              dataset.Y[index][0] >= 0
-                ? TOKENS.sem.posWeight
-                : TOKENS.sem.negWeight
-            }
-          />
-        ))}
+        {dataset &&
+          dataset.X.map((point, index) => (
+            <circle
+              key={index}
+              cx={point[0]}
+              cy={-point[1]}
+              r={0.06}
+              fill={
+                dataset.Y[index][0] >= 0
+                  ? TOKENS.sem.posWeight
+                  : TOKENS.sem.negWeight
+              }
+            />
+          ))}
       </svg>
       <span
         style={{

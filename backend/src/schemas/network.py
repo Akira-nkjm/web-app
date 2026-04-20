@@ -21,7 +21,9 @@ class NetworkCreateRequest(BaseModel):
     input_size: int = 2
     hidden_layers: list[int] = Field(default_factory=lambda: [8, 8])
     output_size: int = 2
-    activations: list[ActivationName] = Field(default_factory=lambda: ["tanh", "tanh", "sigmoid"])
+    activations: list[ActivationName] = Field(
+        default_factory=lambda: ["tanh", "tanh", "sigmoid"]
+    )
     learning_rate: float = 0.1
     momentum: float = 0.9
     batch_size: int = 32
@@ -67,4 +69,3 @@ class TrainStepRequest(BaseModel):
 class PredictRequest(BaseModel):
     network_id: str
     grid_size: int = 50
-

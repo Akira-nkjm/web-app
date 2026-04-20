@@ -7,8 +7,12 @@ from uuid import uuid4
 
 import numpy as np
 
-from src.schemas.network import ActivationName, DatasetName, LossName, NetworkCreateRequest, WeightSnapshot
-
+from src.schemas.network import (
+    ActivationName,
+    DatasetName,
+    NetworkCreateRequest,
+    WeightSnapshot,
+)
 
 Array = np.ndarray
 
@@ -38,7 +42,9 @@ def _tanh_grad(x: Array) -> Array:
     return 1.0 - np.tanh(x) ** 2
 
 
-ACTIVATIONS: dict[ActivationName, tuple[Callable[[Array], Array], Callable[[Array], Array]]] = {
+ACTIVATIONS: dict[
+    ActivationName, tuple[Callable[[Array], Array], Callable[[Array], Array]]
+] = {
     "relu": (_relu, _relu_grad),
     "sigmoid": (_sigmoid, _sigmoid_grad),
     "tanh": (_tanh, _tanh_grad),
@@ -75,19 +81,31 @@ def generate_dataset(name: DatasetName, seed: int, samples: int = 320) -> Datase
         half = samples // 2
         theta_inner = rng.uniform(0.0, 2 * pi, size=half)
         theta_outer = rng.uniform(0.0, 2 * pi, size=samples - half)
-        inner = np.column_stack((0.45 * np.cos(theta_inner), 0.45 * np.sin(theta_inner)))
-        outer = np.column_stack((0.95 * np.cos(theta_outer), 0.95 * np.sin(theta_outer)))
+        inner = np.column_stack(
+            (0.45 * np.cos(theta_inner), 0.45 * np.sin(theta_inner))
+        )
+        outer = np.column_stack(
+            (0.95 * np.cos(theta_outer), 0.95 * np.sin(theta_outer))
+        )
         points = np.vstack((inner, outer)) + rng.normal(0.0, 0.06, size=(samples, 2))
-        labels = np.concatenate((np.zeros(half, dtype=np.int64), np.ones(samples - half, dtype=np.int64)))
+        labels = np.concatenate(
+            (np.zeros(half, dtype=np.int64), np.ones(samples - half, dtype=np.int64))
+        )
         description = "Two concentric noisy circles."
     elif name == "spiral":
         half = samples // 2
         radius = np.linspace(0.15, 1.0, half)
         theta = np.linspace(0.0, 3.5 * pi, half)
         spiral_a = np.column_stack((radius * np.cos(theta), radius * np.sin(theta)))
-        spiral_b = np.column_stack((radius * np.cos(theta + pi), radius * np.sin(theta + pi)))
-        points = np.vstack((spiral_a, spiral_b)) + rng.normal(0.0, 0.05, size=(samples, 2))
-        labels = np.concatenate((np.zeros(half, dtype=np.int64), np.ones(samples - half, dtype=np.int64)))
+        spiral_b = np.column_stack(
+            (radius * np.cos(theta + pi), radius * np.sin(theta + pi))
+        )
+        points = np.vstack((spiral_a, spiral_b)) + rng.normal(
+            0.0, 0.05, size=(samples, 2)
+        )
+        labels = np.concatenate(
+            (np.zeros(half, dtype=np.int64), np.ones(samples - half, dtype=np.int64))
+        )
         description = "Interleaving binary spirals."
     else:
         centers = np.array([[-0.8, -0.3], [0.8, 0.4]], dtype=np.float64)
@@ -98,12 +116,20 @@ def generate_dataset(name: DatasetName, seed: int, samples: int = 320) -> Datase
             )
         )
         labels = np.concatenate(
-            (np.zeros(samples // 2, dtype=np.int64), np.ones(samples - samples // 2, dtype=np.int64))
+            (
+                np.zeros(samples // 2, dtype=np.int64),
+                np.ones(samples - samples // 2, dtype=np.int64),
+            )
         )
         description = "Two Gaussian blobs with overlap."
 
     permutation = rng.permutation(points.shape[0])
-    return DatasetBundle(name=name, points=points[permutation], labels=labels[permutation], description=description)
+    return DatasetBundle(
+        name=name,
+        points=points[permutation],
+        labels=labels[permutation],
+        description=description,
+    )
 
 
 class NeuralNetwork:
@@ -117,7 +143,9 @@ class NeuralNetwork:
 
         layer_sizes = [config.input_size, *config.hidden_layers, config.output_size]
         if len(config.activations) != len(layer_sizes) - 1:
-            raise ValueError("activations must match the number of layers excluding input")
+            raise ValueError(
+                "activations must match the number of layers excluding input"
+            )
 
         self.weights: list[Array] = []
         self.biases: list[Array] = []
@@ -125,8 +153,12 @@ class NeuralNetwork:
         self.velocity_b: list[Array] = []
         self.activations = config.activations
 
-        for fan_in, fan_out, activation in zip(layer_sizes[:-1], layer_sizes[1:], config.activations):
-            scale = np.sqrt(2.0 / fan_in) if activation == "relu" else np.sqrt(1.0 / fan_in)
+        for fan_in, fan_out, activation in zip(
+            layer_sizes[:-1], layer_sizes[1:], config.activations
+        ):
+            scale = (
+                np.sqrt(2.0 / fan_in) if activation == "relu" else np.sqrt(1.0 / fan_in)
+            )
             weight = self.rng.normal(0.0, scale, size=(fan_in, fan_out))
             bias = np.zeros((1, fan_out), dtype=np.float64)
             self.weights.append(weight.astype(np.float64))
@@ -147,7 +179,9 @@ class NeuralNetwork:
         activations = [x]
         zs: list[Array] = []
         current = x
-        for index, (weight, bias, activation_name) in enumerate(zip(self.weights, self.biases, self.activations)):
+        for index, (weight, bias, activation_name) in enumerate(
+            zip(self.weights, self.biases, self.activations)
+        ):
             z = current @ weight + bias
             zs.append(z)
             if index == len(self.weights) - 1 and self.config.loss == "cross_entropy":
@@ -163,7 +197,9 @@ class NeuralNetwork:
         prediction = activations[-1]
         if self.config.loss == "cross_entropy":
             target = one_hot(y, self.config.output_size)
-            loss = -np.mean(np.sum(target * np.log(np.clip(prediction, 1e-9, 1.0)), axis=1))
+            loss = -np.mean(
+                np.sum(target * np.log(np.clip(prediction, 1e-9, 1.0)), axis=1)
+            )
         else:
             target = one_hot(y, self.config.output_size)
             loss = float(np.mean((prediction - target) ** 2))
@@ -171,7 +207,9 @@ class NeuralNetwork:
         accuracy = float(np.mean(predicted_class == y))
         return float(loss), accuracy
 
-    def _backward(self, activations: list[Array], zs: list[Array], y_true: Array) -> tuple[list[Array], list[Array]]:
+    def _backward(
+        self, activations: list[Array], zs: list[Array], y_true: Array
+    ) -> tuple[list[Array], list[Array]]:
         target = one_hot(y_true, self.config.output_size)
         grad_w = [np.zeros_like(weight) for weight in self.weights]
         grad_b = [np.zeros_like(bias) for bias in self.biases]
@@ -189,7 +227,9 @@ class NeuralNetwork:
 
         for layer_index in range(len(self.weights) - 2, -1, -1):
             _, derivative = ACTIVATIONS[self.activations[layer_index]]
-            delta = (delta @ self.weights[layer_index + 1].T) * derivative(zs[layer_index])
+            delta = (delta @ self.weights[layer_index + 1].T) * derivative(
+                zs[layer_index]
+            )
             grad_w[layer_index] = activations[layer_index].T @ delta / batch_len
             grad_b[layer_index] = np.mean(delta, axis=0, keepdims=True)
 
@@ -197,8 +237,14 @@ class NeuralNetwork:
 
     def _apply_gradients(self, grad_w: list[Array], grad_b: list[Array]) -> None:
         for index in range(len(self.weights)):
-            self.velocity_w[index] = self.config.momentum * self.velocity_w[index] - self.current_lr * grad_w[index]
-            self.velocity_b[index] = self.config.momentum * self.velocity_b[index] - self.current_lr * grad_b[index]
+            self.velocity_w[index] = (
+                self.config.momentum * self.velocity_w[index]
+                - self.current_lr * grad_w[index]
+            )
+            self.velocity_b[index] = (
+                self.config.momentum * self.velocity_b[index]
+                - self.current_lr * grad_b[index]
+            )
             self.weights[index] += self.velocity_w[index]
             self.biases[index] += self.velocity_b[index]
 
@@ -239,7 +285,9 @@ class NeuralNetwork:
         probabilities = self.predict_proba(mesh)[:, 1].reshape(grid_size, grid_size)
         return probabilities.tolist()
 
-    def metrics(self) -> dict[str, float | int | list[WeightSnapshot] | list[list[float]]]:
+    def metrics(
+        self,
+    ) -> dict[str, float | int | list[WeightSnapshot] | list[list[float]]]:
         train_loss, accuracy = self._loss_and_accuracy(self.x_train, self.y_train)
         val_loss, val_accuracy = self._loss_and_accuracy(self.x_val, self.y_val)
         weights = [

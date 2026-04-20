@@ -29,6 +29,7 @@ export function useTraining({
   useEffect(() => {
     netRef.current = new NeuralNet(config);
     setVersion((current) => current + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config.activation, config.lr, config.seed, layerKey]);
 
   const step = useCallback(

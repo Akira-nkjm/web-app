@@ -25,17 +25,11 @@ Codexの役割は**実装**である。計画はClaude（CLAUDE.md参照）が�
 ## Verification Steps (実装後に必ず実行)
 
 ```bash
-# 型チェック
-npx tsc --noEmit
+just fmt
 
-# Lint
-npx eslint . --ext .ts,.tsx
+just lint
 
-# テスト
-npm test
-
-# ビルド確認
-npm run build
+just test
 ```
 
 ## Code Conventions

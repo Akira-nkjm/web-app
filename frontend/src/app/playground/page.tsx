@@ -153,36 +153,46 @@ export function PlaygroundDashboard() {
     });
   };
 
-  const selectedDetails = useMemo(() => {
-    if (!selected || !trainer.net) {
-      return null;
-    }
-    if (selected.layer === 0) {
-      return { kind: "input" as const, label: `x${selected.idx + 1}` };
-    }
-    const weights = trainer.net.W[selected.layer - 1];
-    const bias = trainer.net.b[selected.layer - 1];
-    const incoming = weights[selected.idx];
-    const b = bias[selected.idx];
-    let outgoing: number[] | null = null;
-    if (selected.layer < trainer.net.layers.length - 1) {
-      outgoing = trainer.net.W[selected.layer].map((row) => row[selected.idx]);
-    }
-    return {
-      kind: "hidden" as const,
-      wIn: incoming,
-      b,
-      wOut: outgoing,
-      label: `a${selected.layer}_${selected.idx + 1}`,
-    };
-  }, [selected, trainer.net, trainer.version]);
+  const selectedDetails = useMemo(
+    () => {
+      if (!selected || !trainer.net) {
+        return null;
+      }
+      if (selected.layer === 0) {
+        return { kind: "input" as const, label: `x${selected.idx + 1}` };
+      }
+      const weights = trainer.net.W[selected.layer - 1];
+      const bias = trainer.net.b[selected.layer - 1];
+      const incoming = weights[selected.idx];
+      const b = bias[selected.idx];
+      let outgoing: number[] | null = null;
+      if (selected.layer < trainer.net.layers.length - 1) {
+        outgoing = trainer.net.W[selected.layer].map(
+          (row) => row[selected.idx],
+        );
+      }
+      return {
+        kind: "hidden" as const,
+        wIn: incoming,
+        b,
+        wOut: outgoing,
+        label: `a${selected.layer}_${selected.idx + 1}`,
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selected, trainer.net, trainer.version],
+  );
 
-  const probeForward = useMemo(() => {
-    if (!probe || !trainer.net) {
-      return null;
-    }
-    return trainer.net.forward(probe);
-  }, [probe, trainer.net, trainer.version]);
+  const probeForward = useMemo(
+    () => {
+      if (!probe || !trainer.net) {
+        return null;
+      }
+      return trainer.net.forward(probe);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [probe, trainer.net, trainer.version],
+  );
 
   const isStacked = viewportWidth < 1180;
   const isThreeColumn = viewportWidth >= 1320;
@@ -191,24 +201,13 @@ export function PlaygroundDashboard() {
     <main
       style={{
         minHeight: "100vh",
-        background: `
-          radial-gradient(circle at top left, rgba(155,165,94,0.24), transparent 32%),
-          radial-gradient(circle at top right, rgba(138,106,42,0.18), transparent 28%),
-          linear-gradient(180deg, ${TOKENS.bg.base} 0%, #ECE8D6 100%)
-        `,
-        padding: isStacked ? 12 : 20,
       }}
     >
       <div
         style={{
           width: "100%",
-          maxWidth: 1400,
           minHeight: isStacked ? "auto" : 920,
-          margin: "0 auto",
           background: TOKENS.bg.base,
-          border: `1px solid ${TOKENS.bg.lineStrong}`,
-          borderRadius: 20,
-          boxShadow: TOKENS.shadow.md,
           overflow: "hidden",
           display: "grid",
           gridTemplateColumns: isThreeColumn

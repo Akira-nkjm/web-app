@@ -26,6 +26,14 @@ export function NetworkVisualizer({
   hoverProbe: number[] | null;
   version: number;
 }) {
+  const probeX = hoverProbe ?? sample;
+  const probeKey = probeX ? probeX.join(",") : "none";
+  const { acts, zs } = useMemo(
+    () => (net && probeX ? net.forward(probeX) : { acts: null, zs: null }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [net, probeKey, version],
+  );
+
   if (!net) {
     return null;
   }
@@ -34,13 +42,6 @@ export function NetworkVisualizer({
   const padX = 50;
   const padY = 44;
   const inner = { x: padX, y: padY, w: width - padX * 2, h: height - padY * 2 };
-
-  const probeX = hoverProbe ?? sample;
-  const probeKey = probeX ? probeX.join(",") : "none";
-  const { acts, zs } = useMemo(
-    () => (probeX ? net.forward(probeX) : { acts: null, zs: null }),
-    [net, probeKey, version],
-  );
 
   const columnX = (i: number) =>
     inner.x +
