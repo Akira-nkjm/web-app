@@ -42,8 +42,11 @@ export function NetworkVisualizer({
     [net, probeKey, version],
   );
 
-  const columnX = (i: number) => inner.x + (layers.length === 1 ? inner.w / 2 : (inner.w * i) / (layers.length - 1));
-  const nodeY = (count: number, i: number) => inner.y + (count === 1 ? inner.h / 2 : (inner.h * i) / (count - 1));
+  const columnX = (i: number) =>
+    inner.x +
+    (layers.length === 1 ? inner.w / 2 : (inner.w * i) / (layers.length - 1));
+  const nodeY = (count: number, i: number) =>
+    inner.y + (count === 1 ? inner.h / 2 : (inner.h * i) / (count - 1));
 
   let maxWeight = 0;
   for (const layer of net.W) {
@@ -105,7 +108,9 @@ export function NetworkVisualizer({
       const activation = acts ? acts[l][i] : 0;
       const t = Math.tanh(activation);
       const color =
-        t >= 0 ? mixHex(TOKENS.sem.posAct, TOKENS.bg.panel, 1 - Math.abs(t) * 0.85) : mixHex(TOKENS.sem.negAct, TOKENS.bg.panel, 1 - Math.abs(t) * 0.85);
+        t >= 0
+          ? mixHex(TOKENS.sem.posAct, TOKENS.bg.panel, 1 - Math.abs(t) * 0.85)
+          : mixHex(TOKENS.sem.negAct, TOKENS.bg.panel, 1 - Math.abs(t) * 0.85);
       const isSelected = selected?.layer === l && selected.idx === i;
       nodes.push({
         x,
@@ -121,18 +126,41 @@ export function NetworkVisualizer({
   }
 
   return (
-    <svg width={width} height={height} style={{ display: "block", maxWidth: "100%" }}>
+    <svg
+      width={width}
+      height={height}
+      style={{ display: "block", maxWidth: "100%" }}
+    >
       {layers.map((count, i) => (
         <g key={`layer-${i}`}>
           <text
             x={columnX(i)}
             y={18}
             textAnchor="middle"
-            style={{ fill: TOKENS.ink.faint, fontFamily: TOKENS.font.sans, fontSize: 10, letterSpacing: 1.5, fontWeight: 500 }}
+            style={{
+              fill: TOKENS.ink.faint,
+              fontFamily: TOKENS.font.sans,
+              fontSize: 10,
+              letterSpacing: 1.5,
+              fontWeight: 500,
+            }}
           >
-            {i === 0 ? "INPUT" : i === layers.length - 1 ? "OUTPUT" : `HIDDEN L${i}`}
+            {i === 0
+              ? "INPUT"
+              : i === layers.length - 1
+                ? "OUTPUT"
+                : `HIDDEN L${i}`}
           </text>
-          <text x={columnX(i)} y={height - 14} textAnchor="middle" style={{ fill: TOKENS.ink.muted, fontFamily: TOKENS.font.mono, fontSize: 10 }}>
+          <text
+            x={columnX(i)}
+            y={height - 14}
+            textAnchor="middle"
+            style={{
+              fill: TOKENS.ink.muted,
+              fontFamily: TOKENS.font.mono,
+              fontSize: 10,
+            }}
+          >
             {count} unit{count !== 1 ? "s" : ""}
           </text>
         </g>
@@ -159,18 +187,51 @@ export function NetworkVisualizer({
           <g
             key={`${node.layer}-${node.idx}`}
             style={{ cursor: "pointer" }}
-            onClick={() => onSelect(node.isSelected ? null : { layer: node.layer, idx: node.idx })}
+            onClick={() =>
+              onSelect(
+                node.isSelected ? null : { layer: node.layer, idx: node.idx },
+              )
+            }
           >
-            {node.isSelected ? <circle cx={node.x} cy={node.y} r={18} fill="none" stroke={TOKENS.accent.clay} strokeWidth={2} /> : null}
-            <circle cx={node.x} cy={node.y} r={14} fill={TOKENS.bg.elevated} stroke={TOKENS.bg.lineStrong} strokeWidth={1} />
-            <circle cx={node.x} cy={node.y} r={10 * (0.35 + 0.65 * Math.abs(Math.tanh(node.activation || 0.3)))} fill={node.color} opacity={0.95} />
-            {acts && zs && (node.isSelected || node.layer === 0 || node.layer === layers.length - 1) ? (
+            {node.isSelected ? (
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={18}
+                fill="none"
+                stroke={TOKENS.accent.clay}
+                strokeWidth={2}
+              />
+            ) : null}
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r={14}
+              fill={TOKENS.bg.elevated}
+              stroke={TOKENS.bg.lineStrong}
+              strokeWidth={1}
+            />
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r={
+                10 * (0.35 + 0.65 * Math.abs(Math.tanh(node.activation || 0.3)))
+              }
+              fill={node.color}
+              opacity={0.95}
+            />
+            {acts &&
+            zs &&
+            (node.isSelected ||
+              node.layer === 0 ||
+              node.layer === layers.length - 1) ? (
               <text
                 x={node.x}
                 y={node.y + 3}
                 textAnchor="middle"
                 style={{
-                  fill: Math.abs(node.t) > 0.4 ? TOKENS.ink.white : TOKENS.ink.dim,
+                  fill:
+                    Math.abs(node.t) > 0.4 ? TOKENS.ink.white : TOKENS.ink.dim,
                   fontFamily: TOKENS.font.mono,
                   fontSize: 9,
                   fontWeight: 600,

@@ -112,7 +112,7 @@ export function DecisionBoundary({
             const v10 = field[j][i + 1] - level.v;
             const v01 = field[j + 1][i] - level.v;
             const v11 = field[j + 1][i + 1] - level.v;
-            const crosses = (a: number, b: number) => (a > 0) !== (b > 0);
+            const crosses = (a: number, b: number) => a > 0 !== b > 0;
             const px = (x: number) => x * cellWidth;
             const py = (y: number) => y * cellHeight;
             const top = crosses(v00, v10) ? v00 / (v00 - v10) : null;
@@ -153,17 +153,27 @@ export function DecisionBoundary({
         const px = ((x + 1) / 2) * width;
         const py = ((1 - y) / 2) * height;
         const prediction = net.predict([x, y])[0];
-        const correct = (prediction >= 0) === (target >= 0);
+        const correct = prediction >= 0 === target >= 0;
         ctx.beginPath();
         ctx.arc(px, py, 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = target >= 0 ? TOKENS.sem.posWeight : TOKENS.sem.negWeight;
+        ctx.fillStyle =
+          target >= 0 ? TOKENS.sem.posWeight : TOKENS.sem.negWeight;
         ctx.fill();
         ctx.strokeStyle = correct ? TOKENS.bg.panel : TOKENS.accent.clay;
         ctx.lineWidth = correct ? 1.4 : 2;
         ctx.stroke();
       }
     }
-  }, [dataset, height, net, resolution, showContours, showPoints, version, width]);
+  }, [
+    dataset,
+    height,
+    net,
+    resolution,
+    showContours,
+    showPoints,
+    version,
+    width,
+  ]);
 
   const prediction = hover && net ? net.predict([hover.x, hover.y])[0] : null;
 
@@ -183,7 +193,11 @@ export function DecisionBoundary({
         }}
       />
       <div
-        style={{ position: "absolute", inset: 0, cursor: onAddPoint ? "crosshair" : "default" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          cursor: onAddPoint ? "crosshair" : "default",
+        }}
         onMouseMove={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();
           const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -207,7 +221,17 @@ export function DecisionBoundary({
         }}
       />
       {hover ? (
-        <svg width={width} height={height} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
+        <svg
+          width={width}
+          height={height}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            pointerEvents: "none",
+          }}
+        >
           <line
             x1={((hover.x + 1) / 2) * width}
             x2={((hover.x + 1) / 2) * width}
@@ -228,7 +252,14 @@ export function DecisionBoundary({
             strokeDasharray="2 3"
             opacity={0.35}
           />
-          <circle cx={((hover.x + 1) / 2) * width} cy={((1 - hover.y) / 2) * height} r={5} fill="none" stroke={TOKENS.accent.clay} strokeWidth={1.5} />
+          <circle
+            cx={((hover.x + 1) / 2) * width}
+            cy={((1 - hover.y) / 2) * height}
+            r={5}
+            fill="none"
+            stroke={TOKENS.accent.clay}
+            strokeWidth={1.5}
+          />
         </svg>
       ) : null}
       {hover && prediction !== null ? (
@@ -250,7 +281,14 @@ export function DecisionBoundary({
         >
           <div>x = {hover.x.toFixed(2)}</div>
           <div>y = {hover.y.toFixed(2)}</div>
-          <div style={{ color: prediction >= 0 ? TOKENS.sem.posWeight : TOKENS.sem.negWeight }}>ŷ = {prediction.toFixed(3)}</div>
+          <div
+            style={{
+              color:
+                prediction >= 0 ? TOKENS.sem.posWeight : TOKENS.sem.negWeight,
+            }}
+          >
+            ŷ = {prediction.toFixed(3)}
+          </div>
         </div>
       ) : null}
     </div>

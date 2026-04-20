@@ -36,11 +36,11 @@ export const TOKENS = {
     emphasis: "#6B7A3A",
   },
   font: {
-    serif: 'var(--font-fraunces), Georgia, serif',
-    display: 'var(--font-fraunces), Georgia, serif',
-    sans: 'var(--font-inter), system-ui, sans-serif',
-    mono: 'var(--font-jetbrains-mono), ui-monospace, monospace',
-    math: 'var(--font-fraunces), Georgia, serif',
+    serif: "var(--font-fraunces), Georgia, serif",
+    display: "var(--font-fraunces), Georgia, serif",
+    sans: "var(--font-inter), system-ui, sans-serif",
+    mono: "var(--font-jetbrains-mono), ui-monospace, monospace",
+    math: "var(--font-fraunces), Georgia, serif",
   },
   radius: {
     sm: 6,

@@ -29,10 +29,28 @@ export function WeightMatrix({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <div style={{ fontFamily: TOKENS.font.mono, fontSize: 10, color: TOKENS.ink.faint, letterSpacing: 0.4 }}>
-        {label} <span style={{ color: TOKENS.ink.muted }}>{rows}×{cols}</span>
+      <div
+        style={{
+          fontFamily: TOKENS.font.mono,
+          fontSize: 10,
+          color: TOKENS.ink.faint,
+          letterSpacing: 0.4,
+        }}
+      >
+        {label}{" "}
+        <span style={{ color: TOKENS.ink.muted }}>
+          {rows}×{cols}
+        </span>
       </div>
-      <svg width={cols * cellSize + 1} height={rows * cellSize + 1} style={{ background: TOKENS.bg.plot, borderRadius: 4, border: `1px solid ${TOKENS.bg.line}` }}>
+      <svg
+        width={cols * cellSize + 1}
+        height={rows * cellSize + 1}
+        style={{
+          background: TOKENS.bg.plot,
+          borderRadius: 4,
+          border: `1px solid ${TOKENS.bg.line}`,
+        }}
+      >
         {W.map((row, i) =>
           row.map((value, j) => {
             const t = value / maxWeight;
@@ -85,9 +103,28 @@ export function ActivationCurve({
 
   return (
     <svg width={width} height={height}>
-      <line x1={0} x2={width} y1={height / 2} y2={height / 2} stroke={TOKENS.bg.lineStrong} strokeDasharray="2 3" />
-      <line x1={width / 2} x2={width / 2} y1={0} y2={height} stroke={TOKENS.bg.lineStrong} strokeDasharray="2 3" />
-      <polyline points={points.join(" ")} fill="none" stroke={TOKENS.accent.clay} strokeWidth={1.6} />
+      <line
+        x1={0}
+        x2={width}
+        y1={height / 2}
+        y2={height / 2}
+        stroke={TOKENS.bg.lineStrong}
+        strokeDasharray="2 3"
+      />
+      <line
+        x1={width / 2}
+        x2={width / 2}
+        y1={0}
+        y2={height}
+        stroke={TOKENS.bg.lineStrong}
+        strokeDasharray="2 3"
+      />
+      <polyline
+        points={points.join(" ")}
+        fill="none"
+        stroke={TOKENS.accent.clay}
+        strokeWidth={1.6}
+      />
     </svg>
   );
 }

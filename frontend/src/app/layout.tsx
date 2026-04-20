@@ -20,13 +20,20 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Neural Playground Dashboard",
-  description: "Interactive neural network playground running fully in the browser.",
+  description:
+    "Interactive neural network playground running fully in the browser.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>{children}</body>
+      <body
+        className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

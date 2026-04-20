@@ -74,21 +74,29 @@ export function getDataset(name: DatasetName): Promise<DatasetResponse> {
   return apiFetch<DatasetResponse>(`/api/datasets/${name}`);
 }
 
-export function createNetwork(payload: CreateNetworkPayload): Promise<CreateNetworkResponse> {
+export function createNetwork(
+  payload: CreateNetworkPayload,
+): Promise<CreateNetworkResponse> {
   return apiFetch<CreateNetworkResponse>("/api/network/create", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
-export function trainStep(networkId: string, steps = 1): Promise<MetricsResponse> {
+export function trainStep(
+  networkId: string,
+  steps = 1,
+): Promise<MetricsResponse> {
   return apiFetch<MetricsResponse>("/api/network/train/step", {
     method: "POST",
     body: JSON.stringify({ network_id: networkId, steps }),
   });
 }
 
-export function predictGrid(networkId: string, gridSize = 50): Promise<MetricsResponse> {
+export function predictGrid(
+  networkId: string,
+  gridSize = 50,
+): Promise<MetricsResponse> {
   return apiFetch<MetricsResponse>("/api/network/predict", {
     method: "POST",
     body: JSON.stringify({ network_id: networkId, grid_size: gridSize }),

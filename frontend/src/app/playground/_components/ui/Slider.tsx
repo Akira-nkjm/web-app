@@ -30,11 +30,41 @@ export function Slider({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6, width }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-        <span style={{ fontFamily: TOKENS.font.sans, fontSize: 12, color: TOKENS.ink.dim, fontWeight: 500 }}>{label}</span>
-        <span style={{ fontFamily: TOKENS.font.mono, fontSize: 11, color: TOKENS.ink.body }}>{format(value)}</span>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: TOKENS.font.sans,
+            fontSize: 12,
+            color: TOKENS.ink.dim,
+            fontWeight: 500,
+          }}
+        >
+          {label}
+        </span>
+        <span
+          style={{
+            fontFamily: TOKENS.font.mono,
+            fontSize: 11,
+            color: TOKENS.ink.body,
+          }}
+        >
+          {format(value)}
+        </span>
       </div>
-      <div style={{ position: "relative", height: 18, display: "flex", alignItems: "center" }}>
+      <div
+        style={{
+          position: "relative",
+          height: 18,
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
         <div
           style={{
             position: "absolute",

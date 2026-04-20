@@ -42,7 +42,17 @@ export function Stat({
       >
         {value}
         {unit ? (
-          <span style={{ fontFamily: TOKENS.font.sans, fontSize: 12, color: TOKENS.ink.dim, marginLeft: 3, fontWeight: 400 }}>{unit}</span>
+          <span
+            style={{
+              fontFamily: TOKENS.font.sans,
+              fontSize: 12,
+              color: TOKENS.ink.dim,
+              marginLeft: 3,
+              fontWeight: 400,
+            }}
+          >
+            {unit}
+          </span>
         ) : null}
       </span>
     </div>

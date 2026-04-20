@@ -6,9 +6,21 @@ import { NeuralNet } from "@/app/playground/_lib/nn";
 
 describe("NetworkVisualizer", () => {
   test("renders layer labels", () => {
-    const net = new NeuralNet({ layers: [2, 3, 1], activation: "tanh", lr: 0.03 });
+    const net = new NeuralNet({
+      layers: [2, 3, 1],
+      activation: "tanh",
+      lr: 0.03,
+    });
 
-    render(<NetworkVisualizer net={net} selected={null} onSelect={() => undefined} hoverProbe={null} version={0} />);
+    render(
+      <NetworkVisualizer
+        net={net}
+        selected={null}
+        onSelect={() => undefined}
+        hoverProbe={null}
+        version={0}
+      />,
+    );
 
     expect(screen.getByText("INPUT")).toBeTruthy();
     expect(screen.getByText("OUTPUT")).toBeTruthy();

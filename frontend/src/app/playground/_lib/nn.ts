@@ -95,7 +95,9 @@ export class NeuralNet {
     const zs: Vector[] = [];
     for (let l = 0; l < this.W.length; l += 1) {
       const isLast = l === this.W.length - 1;
-      const activation = isLast ? Activations.tanh : Activations[this.activation];
+      const activation = isLast
+        ? Activations.tanh
+        : Activations[this.activation];
       const previous = acts[l];
       const weights = this.W[l];
       const bias = this.b[l];
@@ -208,7 +210,7 @@ export class NeuralNet {
     for (let i = 0; i < X.length; i += 1) {
       const prediction = this.predict(X[i])[0];
       const target = Y[i][0];
-      if ((prediction >= 0) === (target >= 0)) {
+      if (prediction >= 0 === target >= 0) {
         correct += 1;
       }
     }
@@ -216,14 +218,17 @@ export class NeuralNet {
   }
 }
 
-export const Datasets: Record<DatasetName, (n?: number, noise?: number) => Dataset> = {
+export const Datasets: Record<
+  DatasetName,
+  (n?: number, noise?: number) => Dataset
+> = {
   xor(n = 120, noise = 0.15) {
     const X: Vector[] = [];
     const Y: Vector[] = [];
     for (let i = 0; i < n; i += 1) {
       const x = rand(-1, 1);
       const y = rand(-1, 1);
-      const cls = (x > 0) !== (y > 0) ? 1 : -1;
+      const cls = x > 0 !== y > 0 ? 1 : -1;
       X.push([x + nrand() * noise * 0.2, y + nrand() * noise * 0.2]);
       Y.push([cls]);
     }
