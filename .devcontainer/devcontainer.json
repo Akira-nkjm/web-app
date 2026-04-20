@@ -1,0 +1,52 @@
+{
+  "name": "web-app dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "containerEnv": {
+    "STARSHIP_CONFIG": "/workspace/.devcontainer/starship.toml"
+  },
+  "remoteEnv": {
+    "ZDOTDIR": "/workspace/.devcontainer"
+  },
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": { "label": "Next.js" },
+    "8000": { "label": "Python API" }
+  },
+  "postCreateCommand": "echo 'Dev container ready. Run: pnpm install (frontend) | uv sync (backend)'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "Anthropic.claude-code",
+        "openai.chatgpt",
+        "mhutchie.git-graph",
+        "ms-python.debugpy",
+        "oderwat.indent-rainbow",
+        "tamasfe.even-better-toml",
+        "skellock.just",
+        "pkief.material-icon-theme"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/workspace/backend/.venv/bin/python",
+        "editor.formatOnSave": true,
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "zsh": {
+            "path": "/usr/bin/zsh"
+          }
+        }
+      }
+    }
+  }
+}
