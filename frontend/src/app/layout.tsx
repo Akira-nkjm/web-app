@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 
-import "@/app/globals.css";
+import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
